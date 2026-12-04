@@ -42,6 +42,7 @@ The built-in dictionaries are upstream's. They include softeners such as `refuse
 ## Where it differs from upstream
 
 - `self-install` and `update` are added.
+- The version number is the port's own: 0.4.x follows upstream 0.4.0, and `--version` prints the port's number.
 - The pre-commit hook calls `positively` from PATH; upstream's fallback to the Python module is gone.
 - Files and output are always UTF-8. On Windows, upstream's Python writes the audit log and the console in the system code page unless Python runs in UTF-8 mode.
 - `doctor` names the runtime (`java 25...` or `native`) where upstream names the Python version.

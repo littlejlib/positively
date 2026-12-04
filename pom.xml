@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.littlejlib</groupId>
     <artifactId>littlejlib-positively</artifactId>
-    <version>0.4.0</version>
+    <version>0.4.1</version>
     <packaging>jar</packaging>
 
     <name>positively</name>
@@ -203,7 +203,6 @@
                                     <sources><source>src/native/java</source></sources>
                                     <resources>
                                         <resource><directory>src/native/resources</directory></resource>
-                                        <resource><directory>src/native/app</directory><filtering>true</filtering></resource>
                                     </resources>
                                 </configuration>
                             </execution>
@@ -253,7 +252,7 @@
                     <plugin>
                         <groupId>io.github.jarrunner</groupId>
                         <artifactId>jr-maven-plugin</artifactId>
-                        <version>1.7.0</version>
+                        <version>1.8.0</version>
                         <configuration>
                             <jvmMode>dll</jvmMode>
                             <aot>true</aot>

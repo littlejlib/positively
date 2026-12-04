@@ -5,7 +5,7 @@
 #   parity.sh <upstream-src-dir> <positively.jar | positively.exe> <work-dir>
 #
 # The upstream source is a checkout's src folder (yashodhank/positively). Python 3.13 comes from uv.
-# Known, intended differences are masked: the doctor header line (python vs java), the audit log's
+# Known, intended differences are masked: the version number (the port has its own) and the runtime in doctor's header, the audit log's
 # timestamp line, git's own files under .git, and the pre-commit hook body (the port's hook has no
 # Python fallback).
 set -uo pipefail
@@ -34,7 +34,7 @@ snapshot() { # tool case
   (cd "$RUN" && tar cf - --exclude='.git' .) | (cd "$dst/tree" && tar xf -)
   find "$dst/tree" -name 'positively-audit.md' -exec sed -i -E 's/^## [0-9TZ:-]+/## <ts>/' {} +
   find "$dst/tree" -path '*hooks/pre-commit' -delete
-  [ -f "$dst/stdout" ] && sed -i -E '1s/^positively ([0-9.]+) · (python|java|native)[^·]*·/positively \1 · <runtime> ·/' "$dst/stdout"
+  [ -f "$dst/stdout" ] && sed -i -E '1s/^positively [0-9][0-9.]*/positively <version>/; 1s/^positively <version> · (python|java|native)[^·]*·/positively <version> · <runtime> ·/' "$dst/stdout"
   [ -f "$dst/stderr" ] && sed -i -E 's/(could not parse [^:]+:[^:]+): .*; using defaults/\1: <parser message>; using defaults/' "$dst/stderr"
 }
 
