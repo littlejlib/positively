@@ -1,0 +1,17 @@
+target/
+build/
+dependency-reduced-pom.xml
+build-native.local.cmd
+/prp/
+/CLAUDE.md
+/.claude/
+/positively-audit.md
+shade/
+dist/
+*.log
+*.jar
+credentials.json
+*.key
+*.pem
+*.p12
+.env

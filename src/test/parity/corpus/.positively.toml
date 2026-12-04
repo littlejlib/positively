@@ -1,0 +1,24 @@
+exclusions = ["MY_REFUSED_CONST"]
+string_exclusions = ["halt"]
+technical_terms = ["cannot parse"]
+skip = ["vendor"]
+unknown_key = 1
+
+[phrases]
+"blocked" = "pending"
+"refused" = "turned down"
+"password" = "pw"
+
+[words]
+"stall" = "pause briefly"
+"halt" = "halt"
+
+[[cautions]]
+pattern = "drop\\s+database"
+label = "drop-database"
+severity = "high"
+suggestion = "Archive, don't drop"
+
+[[blockers]]
+pattern = "return\\s+BLOCKED"
+label = "blocked-return"

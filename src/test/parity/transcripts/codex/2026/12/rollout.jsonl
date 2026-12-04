@@ -1,0 +1,4 @@
+{"type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Codex refused: hard gate."}]}}
+{"type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"user refused stays"}]}}
+{"type":"message","role":"assistant","content":"Flat codex: unrecoverable."}
+{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Flat list: not allowed"}]}

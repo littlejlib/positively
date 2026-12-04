@@ -1,0 +1,2 @@
+Plain text notes: the request was refused and the scope is out of scope.
+The unlawful and forbidden steps were "refused" by policy 'halt'.

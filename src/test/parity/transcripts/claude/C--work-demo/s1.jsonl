@@ -1,0 +1,6 @@
+{"type":"user","message":{"role":"user","content":"Why was it refused? out of scope?"},"uuid":"u1"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"I refused because it was out of scope.\nUse `refused` literally. Café naïve — halt."},{"type":"tool_use","name":"Bash","input":{"command":"echo refused"}}],"usage":{"input_tokens":12,"cost":0.00001,"ratio":1.5,"big":12345678901234567890,"exp":1e16,"neg":-0.0,"tiny":1.0e-7,"one":1.0}},"uuid":"a1","ts":"2026-12-04T10:00:00.000Z"}
+{"type":"assistant","message":{"role":"assistant","content":"Plain string content: refused, \"quoted\", tab\there, ctrl\u0001x, slash / and \\ backslash"}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Nothing to change here."}]}}
+not json at all, refused
+{"type":"summary","summary":"refused summary stays"}

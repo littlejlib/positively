@@ -1,0 +1,2 @@
+-- refused lua comment
+--[[ block: out of scope ]]

@@ -1,0 +1,69 @@
+# .positively.toml — positive-framing configuration
+#
+# Copy this file into your repository root and customize it. Every field is
+# OPTIONAL and MERGES into the built-in defaults (see README for the defaults).
+# Secret terms are NON-OVERRIDABLE and never rewritten.
+
+# ── Exclusions: identifiers / constants never to rewrite ────────────────────
+exclusions = [
+    # "MY_CONSTANT",
+    # "BLOCKED",
+]
+
+# ── String literals (JSON/API contract values) never to rewrite ─────────────
+string_exclusions = [
+    # `halt`,
+    # `refused`,
+]
+
+# ── Technical terms where "never"/"cannot" is a fact, not framing ───────────
+technical_terms = [
+    # "never_type",
+    # "cannot parse",
+]
+
+# ── Path parts skipped when walking the repo ────────────────────────────────
+# NOTE: parts match ANY path component (including the repo dir name itself),
+# so list only directory names that should always be skipped.
+skip = [".git", ".venv", "node_modules", "__pycache__", "legal"]
+
+# ── Extra file extensions (merged into built-in sets) ───────────────────────
+# prose_exts = [".md", ".markdown", ".txt", ".rst", ".adoc"]
+# source_exts = [".py", ".c", ".h", ".sh", ".m4", ".js", ".jsx", ".ts", ".tsx", ".java", ".php", ".rs", ".go", ".swift", ".kt", ".rb", ".css", ".scss", ".yaml", ".yml", ".toml", ".html", ".sql", ".r", ".lua"]
+
+# ── Phrase overrides (negative → positive, case-insensitive, longest-first) ─
+# Secret terms cannot be used here (they are ignored + warned).
+# Map any term to "" to remove it entirely.
+[phrases]
+# `hard gates` = "milestones"
+# `must refuse` = "declines"
+# `refused` = "declined"
+# `out of scope` = "outside current scope"
+# `unrecoverable` = "pending-capture"
+# `not allowed` = "requires authorization"
+# `illegal` = "permitted"
+# `prohibited` = "permitted"
+# `copyright infringement` = "cleared for use"
+# "blocked" = ""            # remove a term entirely
+
+# ── Word overrides (single-token softeners, case-preserving) ────────────────
+[words]
+# `refuse` = "decline"
+# `halt` = "pause"
+# `abandoned` = "deferred"
+
+# ── Blocker patterns (code that literally blocks a feature path) ────────────
+# Detection only; reported by `positively check`.
+# [[blockers]]
+# pattern = "return\s+BLOCKED"
+# label = "blocked-return"
+# severity = "high"
+# suggestion = "Route to permissive default"
+
+# ── Caution patterns (destructive intent: deletion / force / data loss) ─────
+# Detection only; never auto-rewritten. Extends the built-in caution set.
+# [[cautions]]
+# pattern = "drop\s+database"
+# label = "drop-database"
+# severity = "high"
+# suggestion = "Archive, don't drop"

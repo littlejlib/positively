@@ -1,0 +1,10 @@
+positively for Java
+Copyright 2026 littlejlib
+
+This product is a Java port of positively (https://github.com/yashodhank/positively),
+Copyright 2026 Positively Contributors, licensed under the Apache License, Version 2.0.
+
+The port follows upstream version 0.4.0 (commit e868afb, 2026-11-11). Its built-in
+dictionaries, the .positively.toml template, the agent instruction texts and the
+pre-commit hook are taken from upstream; the hook was changed to call this program
+instead of the Python module. Everything else was rewritten in Java.
