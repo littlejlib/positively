@@ -10,10 +10,13 @@ import org.graalvm.nativeimage.c.type.CTypeConversion;
 import org.graalvm.word.WordFactory;
 
 /**
- * The entry points jr calls in the {@code --shared} library: {@code jr_main(thread, argc, argv)} and {@code jr_set_exit_callback}.
- * jr hands a native app only its arguments, so the {@code io.github.jarrunner.jr.*} properties a jar gets from jr are set here
- * (the exe's own path, and the app's id, version and update address baked in at build time); without them jr-apputils
- * would say the app is not running under jr.
+ * The entry points jr calls in the {@code --shared} library: {@code jr_set_property} (once per {@code io.github.jarrunner.jr.*}
+ * property, before {@code jr_main}), {@code jr_main(thread, argc, argv)} and {@code jr_set_exit_callback}.
+ * <p>
+ * jr 1.5.0 and earlier call no {@code jr_set_property}, and without those properties jr-apputils would say the app is not
+ * running under jr. For them {@link #fallbackProperties} sets the exe's own path and the id, version and update address
+ * baked in at build time, each only when jr did not pass it. Remove the fallback once the exe is built with a jr that
+ * passes properties (jarrunner PRP 001Z).
  */
 public final class JrEntry {
 
@@ -26,7 +29,7 @@ public final class JrEntry {
         var args = new String[argc];
         for (var i = 0; i < argc; i++) args[i] = utf8(argv.read(i));
         try {
-            jrProperties();
+            fallbackProperties();
             var code = Main.run(args);
             joinNonDaemonThreads();
             return code;
@@ -47,8 +50,14 @@ public final class JrEntry {
         Runtime.getRuntime().addShutdownHook(new ExitHookThread(cb));
     }
 
-    static void jrProperties() throws IOException {
-        ProcessHandle.current().info().command().ifPresent(exe -> System.setProperty(PREFIX + "exe", exe));
+    @CEntryPoint(name = "jr_set_property")
+    static void setProperty(IsolateThread thread, CCharPointer key, CCharPointer value) {
+        System.setProperty(utf8(key), utf8(value));
+    }
+
+    static void fallbackProperties() throws IOException {
+        if (System.getProperty(PREFIX + "exe") == null)
+            ProcessHandle.current().info().command().ifPresent(exe -> System.setProperty(PREFIX + "exe", exe));
         var p = new Properties();
         try (var in = JrEntry.class.getResourceAsStream("/littlejlib/positively/native-app.properties")) {
             if (in != null) p.load(in);
