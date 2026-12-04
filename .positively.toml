@@ -1,0 +1,4 @@
+# positively configuration for this repository (see `positively init` for every option).
+# Skipped: the build output, the test corpora and tests (they quote negative framing on purpose), and the
+# built-in dictionary and agent texts (they are the rules themselves).
+skip = ["target", "build", "test", "Patterns.java"]

@@ -37,7 +37,7 @@ Every command has `--help`. Inline code, fenced code blocks, quoted string exclu
 
 ## What it changes
 
-The built-in dictionaries are upstream's. They include softeners such as "refused" to "declined", "hard gate" to "milestone" and "out of scope" to "outside current scope", and upstream's legal map, which rewrites words such as "illegal" and "prohibited" to "permitted" and "copyright infringement" to "cleared for use". Read upstream's README for its reasons. Every mapping can be changed in `.positively.toml` (`positively init` writes a commented template). Caution and blocker patterns only report; they never rewrite.
+The built-in dictionaries are upstream's. They include softeners such as `refused` to `declined`, `hard gate` to `milestone` and `out of scope` to `outside current scope`, and upstream's legal map, which rewrites words such as `illegal` and `prohibited` to `permitted` and `copyright infringement` to `cleared for use`. Read upstream's README for its reasons. Every mapping can be changed in `.positively.toml` (`positively init` writes a commented template). Caution and blocker patterns only report; they never rewrite.
 
 ## Where it differs from upstream
 
